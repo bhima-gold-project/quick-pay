@@ -263,6 +263,7 @@ function Popup(props) {
             &times;
           </span>
           <div style={{ width: "100%" }}>
+            <label>Enter Mobile No.</label>
             <input
               style={{
                 color: "#614119",
@@ -397,6 +398,7 @@ function Popup(props) {
               &times;
             </span>
             <div >
+              <label>Enter OTP</label>
               <input
                 style={{
                   color: "#614119",

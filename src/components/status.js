@@ -4,6 +4,7 @@ import logoImage from '../images/bhimaboylogofinal.jpg';
 import cross_img from '../images/red-crossmark-removebg-preview.png'
 import success_img from '../images/success_icon.png'
 import { API_PAYMENTCHECK, HTTP_API_RENEWACCESSTOKEN, SERVERDEFAULTPAGE, TOKEN } from '../constant';
+import { formatCurrency } from '../helper';
 
 const Status = () => {
   const location = useLocation();
@@ -159,7 +160,7 @@ const Status = () => {
                   textAlign: "center",
                 }}
               >
-                Payment Successfull!
+                Payment Success!!
               </p>
 
               <div  style={{display:"flex", flexDirection:"column", gap:"1rem", marginTop:"1rem"}}>
@@ -172,7 +173,7 @@ const Status = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
+                <p style={{ margin: 0, fontWeight: 600 }}>
                   Subscriber Name:{" "}
                   <span style={{ fontWeight: "600" }}>
                     {apiResponse?.Name}
@@ -187,7 +188,7 @@ const Status = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
+                <p style={{ margin: 0, fontWeight: 600 }}>
                   Subscriber Mobile:{" "}
                   <span style={{ fontWeight: "600" }}>
                     {apiResponse?.MobileNo}
@@ -202,7 +203,7 @@ const Status = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
+                <p style={{ margin: 0, fontWeight: 600 }}>
                   Membership No.:{" "}
                   <span style={{ fontWeight: "600" }}>
                     {apiResponse?.membershipno}
@@ -217,28 +218,14 @@ const Status = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
+                <p style={{ margin: 0, fontWeight: 600 }}>
                   Amount Paid:{" "}
                   <span style={{ fontWeight: "600" }}>
-                    {apiResponse?.TxnAmt}
+                    {formatCurrency(apiResponse?.TxnAmt)}
                   </span>
                 </p>
               </div>
-              {/* <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.25rem",
-                  alignItems: "center",
-                }}
-              >
-                <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
-                  Payment Status:{" "}
-                  <span style={{ fontWeight: "600" }}>
-                    {apiResponse?.Status}
-                  </span>
-                </p>
-              </div> */}
+              
               <div
                 style={{
                   display: "flex",
@@ -247,7 +234,7 @@ const Status = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
+                <p style={{ margin: 0, fontWeight: 600 }}>
                   Reference Number:{" "}
                   <span style={{ fontWeight: "600" }}>
                     {apiResponse?.ReferenceNumber}

@@ -114,23 +114,19 @@ function App() {
           const hasPendingPayments = data.some(customer => customer.PaymentPending);
           if (!hasPendingPayments) {
             const reason = data[0]?.Reason;
+            toast.info(reason);
 
-            const formattedReason = reason
-              ? reason?.toLowerCase().replace(/\b\w/g, char => char.toUpperCase())
-              : 'No Installments Pending';
-            toast.info(formattedReason,{ autoClose: 3000 });
-  
           } else {
             // Check if the MembershipNo matches the Mobile No
             setCustomerInfo(data);
             setDataVerified(true);// Set dataVerified to true when data is displayed
           }
         } else {
-          toast.error('Account Not Found!', { autoClose: 3000 });
+          toast.error('Data Not Found!');
           setClearFields(true);
         }
       } else {
-        toast.error('Invalid Membership Number or Mobile Number', { autoClose: 3000 });
+        toast.error('Invalid Membership Number or Mobile Number');
       }
     } catch (error) {
       console.error('Error validating mobile and MS:', error);
@@ -258,7 +254,7 @@ function App() {
     }
     else if (paymentInfo.success === false) {
 
-      toast.error(paymentInfo.message, { autoClose: 3000 });
+      toast.error(paymentInfo.message);
 
     } else {
       console.error('API response status is false.');
@@ -538,9 +534,8 @@ function App() {
               style={{
                 marginTop: "2rem",
                 color: "#4a4a4a",
-                fontSize: "0.875rem",
-                textAlign: "center",
-                lineHeight: 1.6,
+                textAlign: "Left",
+                lineHeight: 1.2,
                 maxWidth: "32rem",
               }}
             >
@@ -557,14 +552,16 @@ function App() {
                   onMouseEnter={() => setHoverEmail(true)}
                   onMouseLeave={() => setHoverEmail(false)}
                   onClick={() =>
-                    (window.location.href = "mailto:support@bhimagold.com")
+                    window.open(
+                      "https://mail.google.com/mail/?view=cm&fs=1&to=support@bhimagold.com",
+                      "_blank"
+                    )
                   }
                 >
                   support@bhimagold.com
                 </span>{" "}
                 or call 1800-121-9076.
               </p>
-              <p> Timmings (10 AM – 7 PM IST).</p>
               <p>3. Terms & conditions may change without notice.</p>
               <p>4. All disputes are subject to Bangalore jurisdiction only.</p>
             </div>
