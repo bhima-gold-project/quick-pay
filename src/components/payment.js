@@ -646,7 +646,7 @@ function App() {
                   </p>
                 </div>
                 {
-                  customer?.SchemeName == 'KUBERA' &&
+                  customer?.GoldRate != 0 &&
                   <div
                     style={{
                       display: "flex",
