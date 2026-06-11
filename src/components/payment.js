@@ -664,6 +664,25 @@ function App() {
                   </div>
                 }
 
+                {
+                  customer?.SilverRate != 0 &&
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "0.25rem",
+                      alignItems: "center",
+                    }}
+                  >
+                    <p style={{ margin: 0, fontSize: "1rem", fontWeight: 500 }}>
+                      Silver Rate:{" "}
+                      <span style={{ fontWeight: "normal" }}>
+                        {customer?.SilverRate} Rs/Grams
+                      </span>
+                    </p>
+                  </div>
+                }
+
                 {/* Payment Info */}
                 <div
                   style={{
