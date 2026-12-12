@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/backend/:path*",
-      "destination": "http://bgstaging.bhima.gold/bhimagoldapis/api_db.js/:path*"
-    }
-  ]
-}

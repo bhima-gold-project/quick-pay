@@ -1,10 +1,6 @@
 ///////////////////////////STAGING API'S//////////////////
 
-const BASE_URL =
-  process.env.NODE_ENV === "development"
-    ? "http://bgstaging.bhima.gold/bhimagoldapis/api_db.js"
-    : "/backend";
-
+const BASE_URL = "http://bgstaging.bhima.gold/bhimagoldapis/api_db.js"
 export const CASHFREEMODE = "sandbox"
 export const API_RENEWACCESSTOKEN = `${BASE_URL}/users`
 export const API_THIRDPARTYPAYMENT = `${BASE_URL}/api`
