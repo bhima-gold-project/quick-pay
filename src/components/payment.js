@@ -182,12 +182,6 @@ function App() {
               ),
             );
             setCustomerInfo(data);
-            //  setCustomerInfo(
-            //    data.map((customer) => ({
-            //      ...customer,
-            //      FixInsAmtAfterMSNoCreation:true
-            //    })),
-            //  );
             setDataVerified(true); // Set dataVerified to true when data is displayed
           }
         } else {
