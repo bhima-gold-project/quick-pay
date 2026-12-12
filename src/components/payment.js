@@ -81,7 +81,7 @@ function App() {
   const [clearFields, setClearFields] = useState(false);
   const [cashfreeOptions, setCashfreeOptions] = useState(null);
   const [accessToken, setAccessToken] = useState(
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJoaW1hZ29sZCIsImlhdCI6MTc5NzA2MzExMSwiZXhwIjoxNzk3MDcwMzExfQ.Egz4_0rtgtTPmHuvCp7pds_k8_bHxZx2YSExASyR3oI",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJoaW1hZ29sZCIsImlhdCI6MTc5NzA3Mjg4MSwiZXhwIjoxNzk3MDgwMDgxfQ.iHezTUl4FHkNJDCmzrxej028ZfvBBrbh1E0nSDNMc9A",
   );
   const [paymentGatewayOpen, setPaymentGatewayOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -121,7 +121,7 @@ function App() {
         const data = await response.json();
         const newToken = data.access_token;
 
-        //setAccessToken(newToken);
+        setAccessToken(newToken);
 
         // Optionally, you can save the new token to localStorage or any other storage mechanism
         localStorage.setItem("accessToken", newToken);
@@ -132,8 +132,6 @@ function App() {
       console.error("Error renewing access token:", error);
     }
   };
-
-  console.log("accessToken", accessToken);
 
   useEffect(() => {
     // Fetch a new access token before making other API calls
@@ -184,6 +182,12 @@ function App() {
               ),
             );
             setCustomerInfo(data);
+            //  setCustomerInfo(
+            //    data.map((customer) => ({
+            //      ...customer,
+            //      FixInsAmtAfterMSNoCreation:true
+            //    })),
+            //  );
             setDataVerified(true); // Set dataVerified to true when data is displayed
           }
         } else {
