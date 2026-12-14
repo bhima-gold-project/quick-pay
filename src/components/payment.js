@@ -39,27 +39,30 @@ function getMetalRates(customer) {
 }
 
 function getInstallment(customer, input) {
-  if (!canEditInstallment(customer)) {
-    return { amount: customer.EMIAmount, error: "" };
-  }
-
-  const amount = Number(input);
+  const editable = canEditInstallment(customer);
+  const amount = editable ? Number(input) : customer.EMIAmount;
   const multiple = Number(customer.InstallmentMultiples || 0);
-  const minimum = Math.max(500, Number(customer.MinInstallmentAmt) || 0);
+  const minimum = Number(customer.MinInstallmentAmt);
+  const hasMinimum = Number.isFinite(minimum) && minimum > 0;
   const maximum = 100000;
-  const range = `₹${minimum.toLocaleString("en-IN")} to ₹${maximum.toLocaleString("en-IN")}`;
+  const range = hasMinimum
+    ? `₹${minimum.toLocaleString("en-IN")} to ₹${maximum.toLocaleString("en-IN")}`
+    : `Up to ₹${maximum.toLocaleString("en-IN")}`;
   let error = "";
   if (
-    !/^\d+(?:\.\d{1,2})?$/.test(input) ||
+    (editable && !/^\d+(?:\.\d{1,2})?$/.test(input)) ||
     !Number.isSafeInteger(Math.round(amount * 100)) ||
     amount <= 0
   ) {
-    error = "Enter a positive amount with up to two decimal places.";
-  } else if (amount > maximum) {
-    error = `The maximum installment is ₹${maximum.toLocaleString("en-IN")}.`;
-  } else if (amount < minimum) {
+    error = editable
+      ? "Enter a positive amount with up to two decimal places."
+      : "Invalid installment amount.";
+  } else if (hasMinimum && amount < minimum) {
     error = `The minimum installment is ₹${minimum.toLocaleString("en-IN")}.`;
+  } else if (editable && amount > maximum) {
+    error = `The maximum installment is ₹${maximum.toLocaleString("en-IN")}.`;
   } else if (
+    editable &&
     multiple > 0 &&
     Math.round(amount * 100) % Math.round(multiple * 100) !== 0
   ) {
@@ -80,9 +83,7 @@ function App() {
   const [paymentInfo, setPaymentInfo] = useState("");
   const [clearFields, setClearFields] = useState(false);
   const [cashfreeOptions, setCashfreeOptions] = useState(null);
-  const [accessToken, setAccessToken] = useState(
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJoaW1hZ29sZCIsImlhdCI6MTc5NzIyMzQwMCwiZXhwIjoxNzk3MjMwNjAwfQ.u9tL1JKFAz_cbdUED8PHAHu31dyZjrge7mKuPld-t1g",
-  );
+  const [accessToken, setAccessToken] = useState("");
   const [paymentGatewayOpen, setPaymentGatewayOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [tokenUrl, setTokenUrl] = useState("");
@@ -793,6 +794,12 @@ function App() {
                           {Number(customer.EMIAmount).toLocaleString()}/-
                         </span>
                       </p>
+                    )}
+
+                    {!editable && customer.PaymentPending && error && (
+                      <div className="small text-danger" role="alert">
+                        {error}
+                      </div>
                     )}
 
                     {showWeight && (

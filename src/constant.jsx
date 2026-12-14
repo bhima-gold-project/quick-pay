@@ -1,5 +1,4 @@
 ///////////////////////////STAGING API'S//////////////////
-
 const BASE_URL = "https://bgstaging.bhima.gold/bhimagoldapis/api_db.js";
 export const CASHFREEMODE = "sandbox";
 export const API_RENEWACCESSTOKEN = `${BASE_URL}/users`;
@@ -14,10 +13,10 @@ export const API_FORGOTMSNO = "https://testapproval.bhima.info/api_db.js/api";
 export const API_PAYMENTCHECK = `${BASE_URL}/api`;
 export const SERVERDEFAULTPAGE = "http://localhost:3000";
 export const TOKEN =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJoaW1hZ29sZCIsInBhc3N3b3JkIjoiQmhpbWFAIUAjNCIsImlhdCI6MTc2NDQ4MzUwMCwiZXhwIjoxNzk2MDE5NTAwfQ.QA-Rn5wiXSPyUE25d8dkO7DSR1T2eWZLvfJNj1lZ9Ws";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNpIiwicGFzc3dvcmQiOiIxMjMiLCJpYXQiOjE3NzQyNDUzMjgsImV4cCI6MTgwNTc4MTMyOH0.6kTyEwvYoO7Bw4Dtqru__JI2b3-2dUU7WIg7YcMePkQ";
 
 //"build": "CI=false react-scripts build",
-
+//select * from BhimaEcomIntegrationEnvironment  get token
 
 /////////////////////////PRODUCTION API'S//////////////////////////////
 
