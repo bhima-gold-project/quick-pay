@@ -1,13 +1,12 @@
 ///////////////////////////STAGING API'S//////////////////
 
-const BASE_URL = "http://bgstaging.bhima.gold/bhimagoldapis/api_db.js";
+const BASE_URL = "https://bgstaging.bhima.gold/bhimagoldapis/api_db.js";
 export const CASHFREEMODE = "sandbox";
 export const API_RENEWACCESSTOKEN = `${BASE_URL}/users`;
 export const API_THIRDPARTYPAYMENT = `${BASE_URL}/api`;
 export const API_THIRDPARTYPAYMENTCONFIRMATION = `${BASE_URL}/api`;
 export const API_THIRDPARTYEMIPAYMENT = `${BASE_URL}/api`;
-export const HTTP_API_RENEWACCESSTOKEN =
-  "http://suvarnagopura.com/MagentoAPI/api_db.js/users";
+export const HTTP_API_RENEWACCESSTOKEN = `${BASE_URL}/users`;
 export const API_SENDOTPFORQUICKPAY =
   "https://jppapi.bhimagold.com/api_db.js/api/Sendotpforquickpay";
 export const API_VALIDATEOTP = "https://jppapi.bhimagold.com/api_db.js/api";
